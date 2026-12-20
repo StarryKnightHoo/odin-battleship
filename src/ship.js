@@ -24,4 +24,8 @@ export class Ship {
     hit() {
         this.numberOfHits++;
     }
+
+    isSunk() {
+        return this.numberOfHits === this.#length;
+    }
 }

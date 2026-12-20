@@ -19,5 +19,5 @@ test("Ship is sunk", () => {
     shipThree.hit();
     shipThree.hit();
     shipThree.hit();
-    expect(shipThree.isSunk().toBe(true));
+    expect(shipThree.isSunk()).toBe(true);
 })
