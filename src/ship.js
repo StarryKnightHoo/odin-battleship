@@ -1,4 +1,4 @@
-class Ship {
+export class Ship {
     #length;
 
     constructor(length) {
@@ -14,10 +14,14 @@ class Ship {
     set length(value) {
         if (!Number.isInteger(value)) {
             throw new Error("Please input an integer for length!");
-        } else if (length < 0 || length > 4) {
+        } else if (value < 0 || value > 4) {
             throw new Error("Please input an integer between 1 and 4 for length!");
         } else {
             this.#length = value;
         }
+    }
+
+    hit() {
+        this.numberOfHits++;
     }
 }
