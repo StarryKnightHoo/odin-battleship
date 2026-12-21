@@ -5,6 +5,7 @@ export class Ship {
         this.length = length;
         this.numberOfHits = 0;
         this.sunk = false;
+        this.id = crypto.randomUUID();
     }
 
     get length() {

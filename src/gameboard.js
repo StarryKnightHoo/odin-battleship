@@ -1,4 +1,5 @@
 import { key } from "./key.js";
+import { Ship } from "./ship.js";
 
 export class Gameboard {
     constructor() {
@@ -50,9 +51,39 @@ export class Gameboard {
         }
         this.hitTiles = [];
         this.shipTiles = [];
+        this.ships = [];
+        this.shipsAndTiles = {};
     }
 
-    placeShip() {}
+    placeShip(length, coords) {
+        if (this.hitTiles.length === 0) {
+        
+            let start = [coords[0] - 1, coords[1] - 1];
+            let end = [coords[0] + length, coords[1] + 1];
+
+            if (coords[0] < 0 || coords[0] > 9 || coords[0] + length - 1 > 9 || coords[1] < 0 || coords[1] > 9) {
+                throw new Error("Please input a valid space!");
+            }
+
+            for (let i = start[0]; i <= end[0]; i++) {
+                for (let j = start[1]; j <= end[1]; j++) {
+                    if (this.shipTiles.includes(key([i,j]))) {
+                        throw new Error("This space is occupied!");
+                    }
+                }
+            }
+        
+            let ship = new Ship(length);
+            this.ships.push(ship);
+            let shipID = ship.id;
+            this.shipsAndTiles[shipID] = [];
+            for (let i = coords[0]; i < coords[0] + length; i++) {
+                this.shipTiles.push(key([i,coords[1]]));
+                this.shipsAndTiles[shipID].push(key([i,coords[1]]));
+            }
+            return ship;
+        }
+    }
 
     receiveAttack() {}
 
