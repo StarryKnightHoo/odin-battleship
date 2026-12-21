@@ -29,6 +29,8 @@ export class Ship {
     isSunk() {
         if (this.numberOfHits === this.#length) {
             this.sunk = true;
+            return true;
         }
+        return false;
     }
 }

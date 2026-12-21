@@ -1,5 +1,6 @@
 import { key } from "./key.js";
 import { Ship } from "./ship.js";
+import { getKeyByValue } from "./getKeyByValue.js";
 
 export class Gameboard {
     constructor() {
@@ -86,6 +87,22 @@ export class Gameboard {
     }
 
     receiveAttack(coords) {
+        if (this.hitTiles.includes(key(coords))) {
+            return false;
+        }
+        this.hitTiles.push(key(coords));
+        if (this.shipTiles.includes(key(coords))) {
+            let shipID = getKeyByValue(this.shipsAndTiles, key(coords));
+            let ship;
+            for (const ships of this.ships) {
+                if (ships.id === shipID) {
+                    ship = ships;
+                }
+            }
+            ship.hit();
+            return true;
+        }
+        return false;
     }
 
     checkGame() {
