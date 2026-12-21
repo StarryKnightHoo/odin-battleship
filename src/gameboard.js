@@ -1,6 +1,6 @@
 import { key } from "./key.js";
 
-class Gameboard {
+export class Gameboard {
     constructor() {
         this.adjacencyList = new Map();
         for (let i = 0; i <= 9; i++) {
@@ -56,5 +56,13 @@ class Gameboard {
 
     receiveAttack() {}
 
-    checkGame() {}
+    checkGame() {
+        if (this.hitTiles.length === 0 || this.shipTiles.length === 0) {
+            return false;
+        }
+
+        return this.shipTiles.every(([x, y]) =>
+            this.hitTiles.some(([hx, hy]) => hx === x && hy === y)
+        );
+    }
 }
