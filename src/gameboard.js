@@ -85,7 +85,8 @@ export class Gameboard {
         }
     }
 
-    receiveAttack() {}
+    receiveAttack(coords) {
+    }
 
     checkGame() {
         if (this.hitTiles.length === 0 || this.shipTiles.length === 0) {
