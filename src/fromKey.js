@@ -1,0 +1,1 @@
+export const fromKey = (str) => str.split(",").map(Number);

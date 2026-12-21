@@ -1,0 +1,1 @@
+export const key = (square) => `${square[0]},${square[1]}`;

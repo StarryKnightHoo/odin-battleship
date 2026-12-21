@@ -4,14 +4,16 @@ import { Ship } from "../ship.js";
 
 test("Ship is not hit", () => {
     let ship = new Ship(3);
-    expect(ship.isSunk()).toBe(false);
+    ship.isSunk()
+    expect(ship.sunk).toBe(false);
 })
 
 test("Ship is hit but not sunk", () => {
     let shipTwo = new Ship(3);
     shipTwo.hit();
     shipTwo.hit();
-    expect(shipTwo.isSunk()).toBe(false);
+    shipTwo.isSunk()
+    expect(shipTwo.sunk).toBe(false);
 })
 
 test("Ship is sunk", () => {
@@ -19,5 +21,6 @@ test("Ship is sunk", () => {
     shipThree.hit();
     shipThree.hit();
     shipThree.hit();
-    expect(shipThree.isSunk()).toBe(true);
+    shipThree.isSunk()
+    expect(shipThree.sunk).toBe(true);
 })
