@@ -48,5 +48,13 @@ class Gameboard {
                 }
             }
         }
+        this.hitTiles = [];
+        this.shipTiles = [];
     }
+
+    placeShip() {}
+
+    receiveAttack() {}
+
+    checkGame() {}
 }
