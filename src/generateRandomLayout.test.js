@@ -10,4 +10,6 @@ test("Board is random", () => {
     gameBoardTwo.generateRandomLayout();
 
     expect(gameBoard.shipTiles.every((value, index) => value === gameBoardTwo.shipTiles[index])).toBe(false);
+    expect(gameBoard.shipTiles.length).toBe(20);
+    expect(gameBoardTwo.shipTiles.length).toBe(20);
 })

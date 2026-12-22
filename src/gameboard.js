@@ -1,7 +1,7 @@
 import { key } from "./key.js";
 import { Ship } from "./ship.js";
 import { getKeyByValue } from "./getKeyByValue.js";
-import { getRandomNumber } from "./getRandomNumber.js";
+import { getRandomCoords } from "./getRandomCoords.js";
 
 export class Gameboard {
     constructor() {
@@ -64,13 +64,13 @@ export class Gameboard {
             let end = [coords[0] + length, coords[1] + 1];
 
             if (coords[0] < 0 || coords[0] > 9 || coords[0] + length - 1 > 9 || coords[1] < 0 || coords[1] > 9) {
-                throw new Error("Please input a valid space!");
+                return false;
             }
 
             for (let i = start[0]; i <= end[0]; i++) {
                 for (let j = start[1]; j <= end[1]; j++) {
                     if (this.shipTiles.includes(key([i,j]))) {
-                        throw new Error("This space is occupied!");
+                        return false;
                     }
                 }
             }
@@ -107,7 +107,41 @@ export class Gameboard {
     }
 
     generateRandomLayout() {
+        for (let i = 0; i < 4; i++) {
+            while (true) {
+                let coords = getRandomCoords();
+                if (this.placeShip(1, coords) !== false) {
+                    break;
+                }
+            }
+        }
 
+        for (let i = 0; i < 3; i++) {
+            while (true) {
+                let coords = getRandomCoords();
+                if (this.placeShip(2, coords) !== false) {
+                    break;
+                }
+            }
+        }
+
+        for (let i = 0; i < 2; i++) {
+            while (true) {
+                let coords = getRandomCoords();
+                if (this.placeShip(3, coords) !== false) {
+                    break;
+                }
+            }
+        }
+
+        for (let i = 0; i < 1; i++) {
+            while (true) {
+                let coords = getRandomCoords();
+                if (this.placeShip(4, coords) !== false) {
+                    break;
+                }
+            }
+        }
     }
 
     checkGame() {
