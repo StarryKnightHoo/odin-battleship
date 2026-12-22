@@ -87,9 +87,23 @@ export class Gameboard {
         }
     }
 
-    moveShip(ship, oldCoords, newCoords) {
+    moveShip(ship, newCoords) {
+    let oldTiles = this.shipsAndTiles[ship.id];
 
+    this.shipTiles = this.shipTiles.filter(tile => !oldTiles.includes(tile));
+
+    let newShip = this.placeShip(ship.length, newCoords);
+
+    if (!newShip) {
+        this.shipTiles.push(...oldTiles);
+        return false;
     }
+
+    this.ships.splice(this.ships.indexOf(newShip), 1);
+    this.shipsAndTiles[ship.id] = this.shipsAndTiles[newShip.id];
+    delete this.shipsAndTiles[newShip.id];
+    return true;
+}
 
     receiveAttack(coords) {
         if (this.hitTiles.includes(key(coords))) {
@@ -107,7 +121,7 @@ export class Gameboard {
             ship.hit();
             return true;
         }
-        return false;
+        return true;
     }
 
     generateRandomLayout() {
