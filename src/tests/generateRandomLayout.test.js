@@ -1,6 +1,6 @@
 /* global test, expect */
 
-import { Gameboard } from "./gameboard.js";
+import { Gameboard } from "../gameboard.js";
 
 test("Board is random", () => {
     let gameBoard = new Gameboard();

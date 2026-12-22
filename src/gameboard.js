@@ -87,6 +87,10 @@ export class Gameboard {
         }
     }
 
+    moveShip(ship, oldCoords, newCoords) {
+
+    }
+
     receiveAttack(coords) {
         if (this.hitTiles.includes(key(coords))) {
             return false;

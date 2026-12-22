@@ -8,11 +8,11 @@ export function createGame() {
     playerTwo.gameboard.generateRandomLayout();
 
     while (true) {
-        playerOne.takeTurn(playerOne.type);
+        playerOne.takeTurn(playerOne.type, playerTwo.gameboard.hitTiles);
         if (playerTwo.gameboard.checkGame()) {
             break;
         }
-        playerTwo.takeTurn(playerTwo.type);
+        playerTwo.takeTurn(playerTwo.type, playerOne.gameboard.hitTiles);
         if (playerOne.gameboard.checkGame()) {
             break;
         }
