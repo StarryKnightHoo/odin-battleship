@@ -19,4 +19,8 @@ export class Player {
             this.#type = value;
         }
     }
+
+    takeTurn() {
+
+    }
 }

@@ -4,12 +4,15 @@ export function createGame() {
     const playerOne = new Player("real", "Player 1");
     const playerTwo = new Player("computer", "Computer");
 
+    playerOne.gameboard.generateRandomLayout();
+    playerTwo.gameboard.generateRandomLayout();
+
     while (true) {
-        playerOne.takeTurn();
+        playerOne.takeTurn(playerOne.type);
         if (playerTwo.gameboard.checkGame()) {
             break;
         }
-        playerTwo.takeTurn();
+        playerTwo.takeTurn(playerTwo.type);
         if (playerOne.gameboard.checkGame()) {
             break;
         }

@@ -105,6 +105,10 @@ export class Gameboard {
         return false;
     }
 
+    generateRandomLayout() {
+        
+    }
+
     checkGame() {
         if (this.hitTiles.length === 0 || this.shipTiles.length === 0) {
             return false;
