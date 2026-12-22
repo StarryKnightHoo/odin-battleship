@@ -1,6 +1,7 @@
 import { key } from "./key.js";
 import { Ship } from "./ship.js";
 import { getKeyByValue } from "./getKeyByValue.js";
+import { getRandomNumber } from "./getRandomNumber.js";
 
 export class Gameboard {
     constructor() {
@@ -106,7 +107,7 @@ export class Gameboard {
     }
 
     generateRandomLayout() {
-        
+
     }
 
     checkGame() {
