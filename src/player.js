@@ -1,6 +1,6 @@
 import { Gameboard } from "./gameboard.js";
 
-class Player {
+export class Player {
     #type;
     constructor(type) {
         this.type = type;
