@@ -1,9 +1,8 @@
 import { Player } from "./player.js"
-import { Gameboard } from "./gameboard.js";
 
 export function createGame() {
-    const playerOne = new Player("real");
-    const playerTwo = new Player("computer");
+    const playerOne = new Player("real", "Player 1");
+    const playerTwo = new Player("computer", "Computer");
 
     while (true) {
         playerOne.takeTurn();
@@ -17,8 +16,8 @@ export function createGame() {
     }
 
     if (playerOne.gameboard.checkGame()) {
-        console.log("Player Two Wins!");
+        console.log(`${playerTwo.name} wins!`);
     } else if (playerTwo.gameboard.checkGame()) {
-        console.log("Player One Wins!");
+        console.log(`${playerOne.name} wins!`);
     }
 }

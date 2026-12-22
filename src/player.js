@@ -2,8 +2,9 @@ import { Gameboard } from "./gameboard.js";
 
 export class Player {
     #type;
-    constructor(type) {
+    constructor(type, name) {
         this.type = type;
+        this.name = name;
         this.gameboard = new Gameboard();
     }
 
