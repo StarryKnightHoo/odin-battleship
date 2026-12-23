@@ -28,4 +28,5 @@ export function createGame() {
     } else if (playerTwo.gameboard.checkGame()) {
         console.log(`${playerOne.name} wins!`);
     }
+    console.log("1: start");
 }
