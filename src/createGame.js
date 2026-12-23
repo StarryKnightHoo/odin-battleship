@@ -1,4 +1,6 @@
-import { Player } from "./player.js"
+import { displayShips } from "./displayShips.js";
+import { Player } from "./player.js";
+import { moveShipLogic } from "./moveShipLogic.js";
 
 export function createGame() {
     const playerOne = new Player("real", "Player 1");
@@ -6,6 +8,9 @@ export function createGame() {
 
     playerOne.gameboard.generateRandomLayout();
     playerTwo.gameboard.generateRandomLayout();
+
+    displayShips(playerOne.gameboard.shipTiles);
+    moveShipLogic(playerOne.gameboard);
 
     // while (true) {
     //     playerOne.takeTurn(playerOne, playerTwo);
