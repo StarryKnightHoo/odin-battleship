@@ -7,16 +7,16 @@ export function createGame() {
     playerOne.gameboard.generateRandomLayout();
     playerTwo.gameboard.generateRandomLayout();
 
-    while (true) {
-        playerOne.takeTurn(playerOne, playerTwo);
-        if (playerTwo.gameboard.checkGame()) {
-            break;
-        }
-        playerTwo.takeTurn(playerTwo, playerOne);
-        if (playerOne.gameboard.checkGame()) {
-            break;
-        }
-    }
+    // while (true) {
+    //     playerOne.takeTurn(playerOne, playerTwo);
+    //     if (playerTwo.gameboard.checkGame()) {
+    //         break;
+    //     }
+    //     playerTwo.takeTurn(playerTwo, playerOne);
+    //     if (playerOne.gameboard.checkGame()) {
+    //         break;
+    //     }
+    // }
 
     if (playerOne.gameboard.checkGame()) {
         console.log(`${playerTwo.name} wins!`);
