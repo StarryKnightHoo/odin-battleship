@@ -8,6 +8,9 @@ export function takeTurnLogic(playerOne, playerTwo) {
     for (let grid of enemyGrids) {
         grid.addEventListener("click", () => {
             let coord = fromKey(grid.getAttribute("data-coords"));
+            if (playerOne.gameboard.checkGame() || playerTwo.gameboard.checkGame()) {
+                return;
+            }
             playerOne.takeTurn(playerOne, playerTwo, coord);
             if (playerOne.gameboard.checkGame()) {
                 resultsDiv.textContent = `${playerTwo.name} wins!`
