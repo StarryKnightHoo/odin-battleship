@@ -31,7 +31,7 @@ export function moveShipLogic(gameboard, playerOne, playerTwo) {
                     displayShips(gameboard.shipTiles);  // draw the new positions
                     selectShipLogic();
                     takeTurnLogic(playerOne, playerTwo);          
-                    moveShipLogic(gameboard); 
+                    moveShipLogic(gameboard, playerOne, playerTwo); 
                 }
             })
     }
