@@ -1,6 +1,6 @@
 import { Gameboard } from "./gameboard.js";
 import { getRandomCoords } from "./getRandomCoords.js";
-import { fromKey } from "./fromKey.js";
+import { markTile } from "./markTile.js";
 
 export class Player {
     #type;
@@ -22,20 +22,18 @@ export class Player {
         }
     }
 
-    takeTurn(playerOne, playerTwo) {
-        if (playerOne.#type === "real") {
-            while (true) {
-                let choice = fromKey(prompt("Choose a tile"));
-                if (playerTwo.gameboard.receiveAttack(choice) !== false) {
-                    break;
-                }
-            }
+    takeTurn(playerOne, playerTwo, coord) {
+        let attack = playerTwo.gameboard.receiveAttack(coord)
+
+        if (attack !== false) {
+            markTile(playerTwo, coord);
         }
 
-        if (playerOne.#type === "computer") {
+        if (attack !== false && playerTwo.gameboard.checkGame() === false) {
             while (true) {
                 let choice = getRandomCoords();
-                if (playerTwo.gameboard.receiveAttack(choice) !== false) {
+                if (playerOne.gameboard.receiveAttack(choice) !== false) {
+                    markTile(playerOne, choice);
                     break;
                 }
             }

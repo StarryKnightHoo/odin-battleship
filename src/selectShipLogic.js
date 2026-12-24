@@ -5,6 +5,7 @@ export function selectShipLogic() {
     for (let ship of ships) {
 
         ship.addEventListener("click", () => {
+            if (document.querySelector(".marked, .marked-ship") !== null) return;
             playerBoard.querySelectorAll("#selected")
                 .forEach(cell => cell.removeAttribute("id", "selected"));
             let current = ship

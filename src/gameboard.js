@@ -79,19 +79,11 @@ export class Gameboard {
     }
 
     generateRandomLayout() {
-        for (let i = 0; i < 4; i++) {
-            while (true) {
-                let coords = getRandomCoords();
-                if (this.placeShip(1, coords) !== false) {
-                    break;
-                }
-            }
-        }
 
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < 1; i++) {
             while (true) {
                 let coords = getRandomCoords();
-                if (this.placeShip(2, coords) !== false) {
+                if (this.placeShip(4, coords) !== false) {
                     break;
                 }
             }
@@ -106,10 +98,19 @@ export class Gameboard {
             }
         }
 
-        for (let i = 0; i < 1; i++) {
+        for (let i = 0; i < 3; i++) {
             while (true) {
                 let coords = getRandomCoords();
-                if (this.placeShip(4, coords) !== false) {
+                if (this.placeShip(2, coords) !== false) {
+                    break;
+                }
+            }
+        }
+
+        for (let i = 0; i < 4; i++) {
+            while (true) {
+                let coords = getRandomCoords();
+                if (this.placeShip(1, coords) !== false) {
                     break;
                 }
             }
@@ -117,12 +118,11 @@ export class Gameboard {
     }
 
     checkGame() {
-        if (this.hitTiles.length === 0 || this.shipTiles.length === 0) {
+        if (this.shipTiles.length === 0) {
             return false;
         }
 
-        return this.shipTiles.every(([x, y]) =>
-            this.hitTiles.some(([hx, hy]) => hx === x && hy === y)
-        );
+        return this.shipTiles.every(tile => this.hitTiles.includes(tile));
     }
+
 }
