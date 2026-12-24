@@ -11,6 +11,17 @@ export function createGame() {
     let playerTwo = new Player("computer", "Computer");
     const resetButton = document.querySelector(".reset-button");
     const resultsDiv = document.querySelector(".results")
+    const form = document.querySelector("form");
+    const modal = document.querySelector("[data-modal]");
+    const input = document.querySelector("#name");
+    const nameButton = document.querySelector(".name-button");
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        playerOne.name = input.value;
+        nameButton.textContent = playerOne.name;
+        modal.close(); 
+    })
 
     playerOne.gameboard.generateRandomLayout();
     playerTwo.gameboard.generateRandomLayout();
